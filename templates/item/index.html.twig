@@ -1,0 +1,28 @@
+<h1>Предметы</h1>
+
+<a href="{{ path('item_new') }}">Добавить новый</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Редкость</th>
+        <th>Цена</th>
+        <th>Действия</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.rarity }}</td>
+        <td>{{ item.price }}</td>
+        <td>
+            <a href="{{ path('item_edit', {'id': item.id}) }}">Редактировать</a>
+            <form method="post" action="{{ path('item_delete', {'id': item.id}) }}" style="display:inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ item.id) }}">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

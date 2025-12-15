@@ -1,0 +1,8 @@
+<h1>{% if form.vars.value.id %}Редактировать{% else %}Добавить{% endif %} предмет</h1>
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Сохранить</button>
+{{ form_end(form) }}
+
+<a href="{{ path('item_index') }}">Назад к списку</a>

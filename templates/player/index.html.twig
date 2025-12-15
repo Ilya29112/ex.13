@@ -1,0 +1,27 @@
+<h1>Игроки</h1>
+
+<a href="{{ path('player_new') }}">Добавить нового</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Ник</th>
+        <th>Уровень</th>
+        <th>Действия</th>
+    </tr>
+    {% for player in players %}
+    <tr>
+        <td>{{ player.id }}</td>
+        <td>{{ player.nickname }}</td>
+        <td>{{ player.level }}</td>
+        <td>
+            <a href="{{ path('player_show', {'id': player.id}) }}">Показать</a>
+            <a href="{{ path('player_edit', {'id': player.id}) }}">Редактировать</a>
+            <form method="post" action="{{ path('player_delete', {'id': player.id}) }}" style="display:inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ player.id) }}">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

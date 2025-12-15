@@ -1,0 +1,27 @@
+<h1>Инвентарь</h1>
+
+<a href="{{ path('inventory_new') }}">Выдать предмет</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Игрок</th>
+        <th>Предмет</th>
+        <th>Дата выдачи</th>
+        <th>Действия</th>
+    </tr>
+    {% for inventory in inventories %}
+    <tr>
+        <td>{{ inventory.id }}</td>
+        <td>{{ inventory.player.nickname }}</td>
+        <td>{{ inventory.item.name }}</td>
+        <td>{{ inventory.foundAt|date('Y-m-d H:i') }}</td>
+        <td>
+            <form method="post" action="{{ path('inventory_delete', {'id': inventory.id}) }}" style="display:inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ inventory.id) }}">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

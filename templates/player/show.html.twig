@@ -1,0 +1,16 @@
+<h1>Игрок: {{ player.nickname }}</h1>
+
+<p>ID: {{ player.id }}</p>
+<p>Ник: {{ player.nickname }}</p>
+<p>Уровень: {{ player.level }}</p>
+<p>Предметов: {{ player.inventories|length }}</p>
+
+<h3>Предметы игрока:</h3>
+<ul>
+    {% for inventory in player.inventories %}
+    <li>{{ inventory.item.name }} ({{ inventory.item.rarity }}) - {{ inventory.foundAt|date('Y-m-d H:i') }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{{ path('player_edit', {'id': player.id}) }}">Редактировать</a>
+<a href="{{ path('player_index') }}">Назад к списку</a>
